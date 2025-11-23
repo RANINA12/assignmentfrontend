@@ -1,0 +1,21 @@
+class Solution {
+    private int solve(int index , int[] nums ,int m ,Integer dp[][]){
+        if(nums.length==index){
+            if(m%3==0) return 0;
+            else return Integer.MIN_VALUE;
+        }
+
+        if(dp[index][m]!=null) return dp[index][m];
+
+        int include = nums[index]+solve(index+1,nums,(m+(nums[index]%3))%3 , dp);
+        int exclude = solve(index+1 , nums , m,dp);
+         dp[index][m]=Math.max(include , exclude);
+        return dp[index][m];
+    }
+    public int maxSumDivThree(int[] nums) {
+         Integer dp[][] = new Integer[nums.length][3];
+       int ans = solve(0,nums,0 ,dp);
+      
+       return  ans<0 ? 0 : ans;
+    }
+}
